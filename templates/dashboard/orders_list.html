@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Manage Orders | Admin{% endblock %}
+{% block content %}
+  <h1 class="h3">Orders</h1>
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>User</th>
+          <th>Status</th>
+          <th>Created</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for o in orders %}
+          <tr>
+            <td>#{{ o.pk }}</td>
+            <td>{{ o.user.username }}</td>
+            <td><span class="badge bg-secondary">{{ o.status }}</span></td>
+            <td>{{ o.created_at }}</td>
+            <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'dashboard:orders_detail' o.pk %}">View</a></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="text-muted">No orders yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

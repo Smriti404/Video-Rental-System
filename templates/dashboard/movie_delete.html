@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Delete Movie | Admin{% endblock %}
+{% block content %}
+  <h1 class="h3">Delete movie</h1>
+  <div class="card card-body">
+    <p>Delete <strong>{{ movie.title }}</strong>? This cannot be undone.</p>
+    <form method="post">
+      {% csrf_token %}
+      <button class="btn btn-danger" type="submit">Delete</button>
+      <a class="btn btn-outline-secondary" href="{% url 'dashboard:movies_list' %}">Cancel</a>
+    </form>
+  </div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Stock Audit | Admin{% endblock %}
+{% block content %}
+  <div class="row g-3">
+    <div class="col-lg-5">
+      <h1 class="h3">Stock audit</h1>
+      <form method="post" class="card card-body">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-success" type="submit">Submit audit</button>
+      </form>
+    </div>
+    <div class="col-lg-7">
+      <div class="card">
+        <div class="card-body">
+          <h2 class="h5">Recent adjustments</h2>
+          <ul class="list-group list-group-flush">
+            {% for adj in recent %}
+              <li class="list-group-item d-flex justify-content-between">
+                <div>
+                  <div class="fw-semibold">{{ adj.movie.title }}</div>
+                  <div class="text-muted small">{{ adj.created_at }} — {{ adj.reason }}</div>
+                </div>
+                <div class="fw-semibold">{% if adj.delta > 0 %}+{% endif %}{{ adj.delta }}</div>
+              </li>
+            {% empty %}
+              <li class="list-group-item text-muted">No adjustments yet.</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

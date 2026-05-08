@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Orders | Video Rental System{% endblock %}
+{% block content %}
+  <h1 class="h3">Order history</h1>
+  {% if orders %}
+    <div class="list-group">
+      {% for order in orders %}
+        <a class="list-group-item list-group-item-action" href="{% url 'orders:order_detail' order.pk %}">
+          <div class="d-flex justify-content-between">
+            <div>
+              <div class="fw-semibold">Order #{{ order.pk }}</div>
+              <div class="text-muted small">{{ order.created_at }}</div>
+            </div>
+            <div><span class="badge bg-secondary">{{ order.status }}</span></div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-muted">No orders yet.</p>
+  {% endif %}
+{% endblock %}

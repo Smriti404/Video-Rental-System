@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard | Video Rental System{% endblock %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Admin dashboard</h1>
+    <a class="btn btn-outline-secondary" href="/admin/">Django admin</a>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3"><div class="card card-body"><div class="text-muted">Movies</div><div class="h4 mb-0">{{ stats.movies }}</div></div></div>
+    <div class="col-sm-6 col-lg-3"><div class="card card-body"><div class="text-muted">Orders</div><div class="h4 mb-0">{{ stats.orders }}</div></div></div>
+    <div class="col-sm-6 col-lg-3"><div class="card card-body"><div class="text-muted">Users</div><div class="h4 mb-0">{{ stats.users }}</div></div></div>
+    <div class="col-sm-6 col-lg-3"><div class="card card-body"><div class="text-muted">Low stock (≤2)</div><div class="h4 mb-0">{{ stats.low_stock }}</div></div></div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-7">
+      <div class="card">
+        <div class="card-body">
+          <h2 class="h5">Recent orders</h2>
+          <div class="list-group list-group-flush">
+            {% for o in recent_orders %}
+              <a class="list-group-item list-group-item-action" href="{% url 'dashboard:orders_detail' o.pk %}">
+                <div class="d-flex justify-content-between">
+                  <div>#{{ o.pk }} — {{ o.user.username }}</div>
+                  <div><span class="badge bg-secondary">{{ o.status }}</span></div>
+                </div>
+                <div class="text-muted small">{{ o.created_at }}</div>
+              </a>
+            {% empty %}
+              <div class="list-group-item text-muted">No orders yet.</div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card">
+        <div class="card-body">
+          <h2 class="h5">Quick links</h2>
+          <div class="d-grid gap-2">
+            <a class="btn btn-outline-primary" href="{% url 'dashboard:movies_list' %}">Manage movies</a>
+            <a class="btn btn-outline-primary" href="{% url 'dashboard:genres_list' %}">Manage genres</a>
+            <a class="btn btn-outline-primary" href="{% url 'dashboard:orders_list' %}">Manage orders</a>
+            <a class="btn btn-outline-primary" href="{% url 'dashboard:users_list' %}">Manage users</a>
+            <a class="btn btn-outline-primary" href="{% url 'dashboard:stock_audit' %}">Stock audit</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

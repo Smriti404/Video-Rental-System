@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}{{ movie.title }} | Video Rental System{% endblock %}
+{% block content %}
+  <div class="row g-4">
+    <div class="col-md-4">
+      {% if movie.poster %}
+        <img src="{{ movie.poster.url }}" class="img-fluid rounded" alt="{{ movie.title }}">
+      {% else %}
+        <div class="placeholder-poster rounded d-flex align-items-center justify-content-center">No poster</div>
+      {% endif %}
+    </div>
+    <div class="col-md-8">
+      <h1 class="h3">{{ movie.title }}</h1>
+      <div class="mb-2">
+        {% for g in movie.genres.all %}
+          <span class="badge bg-secondary">{{ g.name }}</span>
+        {% endfor %}
+      </div>
+      <p class="text-muted">Rating: <strong>{{ movie.rating }}</strong> • Stock: <strong>{{ movie.stock }}</strong></p>
+      <p>{{ movie.description|linebreaksbr }}</p>
+
+      <div class="card card-body">
+        <h2 class="h5">Rent or purchase</h2>
+        <p class="text-muted mb-2">Rent: ${{ movie.rental_price|floatformat:2 }} • Buy: ${{ movie.purchase_price|floatformat:2 }}</p>
+
+        {% if user.is_authenticated %}
+          <form method="post" action="{% url 'orders:cart_add' movie.slug %}" class="row g-2 align-items-end">
+            {% csrf_token %}
+            <div class="col-md-4">
+              <label class="form-label">Type</label>
+              <select name="order_type" class="form-select">
+                <option value="RENT">Rent</option>
+                <option value="PURCHASE">Purchase</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Quantity</label>
+              <input type="number" min="1" max="20" class="form-control" name="quantity" value="1">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Rental days</label>
+              <input type="number" min="1" max="30" class="form-control" name="rental_days" value="3">
+              <div class="form-text">Used only for rentals.</div>
+            </div>
+            <div class="col-md-2">
+              <button class="btn btn-success w-100" type="submit" {% if movie.stock == 0 %}disabled{% endif %}>Add to cart</button>
+            </div>
+          </form>
+        {% else %}
+          <p class="mb-0">Please <a href="{% url 'accounts:login' %}">log in</a> to add to cart.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endblock %}

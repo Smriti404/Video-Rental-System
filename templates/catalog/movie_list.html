@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Movies | Video Rental System{% endblock %}
+{% block content %}
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h1 class="h3 mb-0">Browse movies</h1>
+    <form class="d-flex gap-2" method="get">
+      <input class="form-control" type="search" name="q" value="{{ q }}" placeholder="Search title or description">
+      <select class="form-select" name="genre">
+        <option value="">All genres</option>
+        {% for g in genres %}
+          <option value="{{ g.slug }}" {% if g.slug == genre_slug %}selected{% endif %}>{{ g.name }}</option>
+        {% endfor %}
+      </select>
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+  </div>
+
+  <div class="row g-3">
+    {% for movie in movies %}
+      <div class="col-sm-6 col-lg-4">
+        <div class="card h-100">
+          {% if movie.poster %}
+            <img src="{{ movie.poster.url }}" class="card-img-top poster" alt="{{ movie.title }}">
+          {% else %}
+            <div class="placeholder-poster d-flex align-items-center justify-content-center">No poster</div>
+          {% endif %}
+          <div class="card-body">
+            <h2 class="h5 card-title mb-1">{{ movie.title }}</h2>
+            <div class="text-muted small mb-2">
+              {% for g in movie.genres.all %}
+                <span class="badge bg-secondary">{{ g.name }}</span>
+              {% empty %}
+                <span class="badge bg-secondary">Uncategorized</span>
+              {% endfor %}
+            </div>
+            <div class="d-flex justify-content-between">
+              <div>Stock: <strong>{{ movie.stock }}</strong></div>
+              <div>Rating: <strong>{{ movie.rating }}</strong></div>
+            </div>
+            <div class="mt-2">
+              <div class="small text-muted">Rent: ${{ movie.rental_price|floatformat:2 }}</div>
+              <div class="small text-muted">Buy: ${{ movie.purchase_price|floatformat:2 }}</div>
+            </div>
+          </div>
+          <div class="card-footer bg-white border-0">
+            <a class="btn btn-outline-primary w-100" href="{{ movie.get_absolute_url }}">View details</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-muted">No movies found.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

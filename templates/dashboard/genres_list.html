@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Manage Genres | Admin{% endblock %}
+{% block content %}
+  <div class="row g-3">
+    <div class="col-lg-5">
+      <h1 class="h3">Genres</h1>
+      <form method="post" class="card card-body">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-success" type="submit">Add genre</button>
+      </form>
+    </div>
+    <div class="col-lg-7">
+      <div class="card">
+        <div class="card-body">
+          <h2 class="h5">Existing</h2>
+          <ul class="list-group list-group-flush">
+            {% for g in genres %}
+              <li class="list-group-item d-flex justify-content-between">
+                <span>{{ g.name }}</span>
+                <span class="text-muted small">{{ g.movies.count }} movies</span>
+              </li>
+            {% empty %}
+              <li class="list-group-item text-muted">No genres yet.</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

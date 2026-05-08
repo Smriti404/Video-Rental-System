@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Notifications | Video Rental System{% endblock %}
+{% block content %}
+  <h1 class="h3">Notifications</h1>
+  {% if items %}
+    <div class="list-group">
+      {% for n in items %}
+        <div class="list-group-item">
+          <div class="d-flex justify-content-between">
+            <div>
+              <div class="fw-semibold">{{ n.title }} {% if not n.is_read %}<span class="badge bg-warning text-dark">New</span>{% endif %}</div>
+              <div class="text-muted small">{{ n.created_at }}</div>
+              <div class="mt-2">{{ n.message }}</div>
+              {% if n.related_order_id %}
+                <div class="mt-2"><a href="{% url 'orders:order_detail' n.related_order_id %}">View order #{{ n.related_order_id }}</a></div>
+              {% endif %}
+            </div>
+            <div>
+              {% if not n.is_read %}
+                <a class="btn btn-sm btn-outline-secondary" href="{% url 'accounts:notification_read' n.id %}">Mark read</a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-muted">No notifications yet.</p>
+  {% endif %}
+{% endblock %}

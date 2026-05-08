@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Manage Users | Admin{% endblock %}
+{% block content %}
+  <h1 class="h3">Users</h1>
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Active</th>
+          <th>Staff</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+          <tr>
+            <td>{{ u.username }}</td>
+            <td>{{ u.email }}</td>
+            <td>{% if u.is_active %}<span class="badge bg-success">Yes</span>{% else %}<span class="badge bg-danger">No</span>{% endif %}</td>
+            <td>{% if u.is_staff %}<span class="badge bg-secondary">Yes</span>{% else %}No{% endif %}</td>
+            <td class="text-end">
+              <form method="post" class="d-inline">
+                {% csrf_token %}
+                <input type="hidden" name="toggle_user_id" value="{{ u.id }}">
+                <button class="btn btn-sm btn-outline-warning" type="submit">Toggle active</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
